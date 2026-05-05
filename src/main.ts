@@ -15,7 +15,6 @@ async function bootstrap() {
   app.useGlobalFilters(new AllExceptionsFilter());
   const port = Number(process.env.PORT ?? 3000);
   await app.listen(port, '0.0.0.0');
-  // eslint-disable-next-line no-console
   console.log(`API listening on :${port}`);
 }
 bootstrap();
