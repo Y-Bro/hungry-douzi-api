@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ENV } from './config/config.module';
 import type { Env } from './config/env.schema';
+import { HealthModule } from './modules/health/health.module';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import type { Env } from './config/env.schema';
         logging: env.NODE_ENV === 'development' ? ['error', 'warn'] : ['error'],
       }),
     }),
+    HealthModule,
   ],
 })
 export class AppModule {}
